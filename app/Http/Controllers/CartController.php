@@ -21,16 +21,24 @@ class CartController extends Controller
 
     public function store(Request $request)
     {
+        if (!Auth::check()) {
+            return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu untuk menambahkan produk ke keranjang.');
+        }
+
         $request->validate([
             'specification_id' => 'required|exists:product_specifications,id',
             'quantity' => 'required|integer|min:1',
             'design_option' => 'required|in:upload,tim_kami',
             'design_difficulty' => 'nullable|required_if:design_option,tim_kami|in:Simpel,Sedang,Kompleks',
-            'design_file' => 'nullable|required_if:design_option,upload|file|mimes:pdf,jpg,jpeg,png|max:51200'
+            'design_file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp|max:51200',
+            'need_installation' => 'nullable'
         ]);
+
+        $spec = ProductSpecification::with('product')->findOrFail($request->specification_id);
 
         $designCost = 0;
         $designFile = null;
+        $installationPrice = 0;
 
         if ($request->design_option === 'tim_kami') {
             $costs = [
@@ -45,21 +53,31 @@ class CartController extends Controller
             }
         }
 
+        // Hitung biaya pemasangan jika dipilih
+        if ($request->need_installation && $spec->product->installation_available) {
+            $installationPrice = $spec->product->installation_price;
+        }
+
         $cart = Cart::firstOrCreate(['user_id' => Auth::id()]);
 
-        // If it's a new file upload, we always create a new cart detail item
-        // unless we want to overwrite existing ones with the same spec?
-        // Usually better to create new item if design file is different.
-        
-        CartDetail::create([
+        $cartDetail = CartDetail::create([
             'cart_id' => $cart->id,
             'product_specification_id' => $request->specification_id,
             'quantity' => $request->quantity,
             'design_option' => $request->design_option,
             'design_difficulty' => $request->design_difficulty,
             'design_cost' => $designCost,
-            'design_file' => $designFile
+            'design_file' => $designFile,
+            'need_installation' => $request->need_installation ? 1 : 0,
+            'installation_price' => $installationPrice
         ]);
+
+        // Cek flag direct_checkout dari halaman rekomendasi
+        if ($request->input('direct_checkout') == '1') {
+            // Simpan cart_detail_id ke session agar checkout tahu item mana yang direct
+            session(['direct_checkout_detail_id' => $cartDetail->id]);
+            return redirect()->route('checkout')->with('success', 'Produk berhasil ditambahkan!');
+        }
 
         return redirect()->route('cart.index')->with('success', 'Produk berhasil ditambahkan ke keranjang');
     }

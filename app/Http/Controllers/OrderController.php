@@ -3,60 +3,70 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaction;
+use App\Models\TransactionDetail;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Midtrans\Config;
-use Midtrans\Transaction as MidtransTransaction;
+use App\Models\Order;
 
 class OrderController extends Controller
 {
-    public function __construct()
+    public function export()
     {
-        Config::$serverKey = config('services.midtrans.server_key');
-        Config::$isProduction = config('services.midtrans.is_production');
-        Config::$isSanitized = config('services.midtrans.is_sanitized');
-        Config::$is3ds = config('services.midtrans.is_3ds');
+        $orders = Transaction::with('user')->latest()->paginate(10);
+
+        $filename = "transaksi-" . date('Y-m-d_H-i-s') . ".csv";
+
+        $headers = [
+            "Content-type" => "text/csv",
+            "Content-Disposition" => "attachment; filename=$filename",
+        ];
+
+        $columns = ['Order ID', 'Pelanggan', 'Tanggal', 'Total', 'Status'];
+
+        $callback = function () use ($orders, $columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+
+            foreach ($orders as $order) {
+                fputcsv($file, [
+                    $order->order_code,
+                    $order->user->name ?? '-',
+                    $order->created_at,
+                    $order->total_price,
+                    $order->status
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 
-    public function index(Request $request)
+    public function index()
     {
-        if (auth()->user()->role === 'admin') {
-            $orders = Transaction::with('user')->latest()->paginate(10);
-            return view('admin.orders.index', compact('orders'));
-        }
+        $orders = \App\Models\Transaction::with('user')->latest()->paginate(10);
 
-        $orders = Transaction::where('user_id', Auth::id())
-            ->latest()
-            ->paginate(10);
-            
-        return view('pages.orders.index', compact('orders'));
+        return view('admin.orders.index', compact('orders'));
     }
 
     public function show(Request $request, $id)
     {
-        $query = Transaction::with(['details.specification.product', 'user']);
-        
-        if (auth()->user()->role !== 'admin') {
-            $query->where('user_id', Auth::id());
+        $order = \App\Models\Transaction::with(['user', 'details.specification.product'])->findOrFail($id);
+
+        if ($request->routeIs('admin.*')) {
+            return view('admin.orders.show', compact('order'));
         }
 
-        $order = $query->findOrFail($id);
-
-        // Jika status masih pending, coba sinkronisasi dengan Midtrans
-        if ($order->status == 'pending') {
-            try {
-                $status = MidtransTransaction::status($order->order_code);
-                
-                if ($status->transaction_status == 'settlement' || $status->transaction_status == 'capture') {
-                    $order->update(['status' => 'paid']);
-                } else if (in_array($status->transaction_status, ['deny', 'expire', 'cancel'])) {
-                    $order->update(['status' => 'failed']);
-                }
-            } catch (\Exception $e) {
-                // Abaikan jika order belum ada di Midtrans (belum diklik bayar sama sekali)
-            }
+        // Pastikan user hanya bisa melihat pesanan miliknya sendiri
+        if ($order->user_id !== auth()->id()) {
+            abort(403);
         }
-            
-        return view('pages.orders.show', compact('order'));
+
+        return view('pages.user.orders.show', compact('order'));
+    }
+
+    public function history()
+    {
+        return view('admin.orders.history');
     }
 }

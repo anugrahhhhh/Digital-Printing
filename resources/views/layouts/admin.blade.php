@@ -3,116 +3,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - CV Anugrah Murni Sejati</title>
+    <title>Admin Panel - Murni Digital Printing</title>
+
+    <script>
+        tailwind = {
+            config: {
+                // Konfigurasi tailwind jika diperlukan
+            }
+        }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .transition-sidebar {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .sidebar-closed #sidebar {
+            transform: translateX(-100%);
+            position: absolute;
+        }
+
+        .sidebar-closed #main {
+            margin-left: 0 !important;
+            width: 100% !important;
+        }
     </style>
 </head>
-<body class="bg-[#f8f9fa] flex h-screen overflow-hidden">
 
-    {{-- Sidebar --}}
-    <aside class="w-72 bg-[#1a1c23] h-full flex flex-col shrink-0 shadow-2xl z-50">
-        <div class="p-8">
-            <div class="flex items-center space-x-3 mb-10">
-                <div class="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-red-900/20">
-                    <span class="text-white font-black text-xl">A</span>
-                </div>
-                <div>
-                    <h1 class="text-white font-black text-lg leading-none tracking-tighter uppercase">Anugrah</h1>
-                    <p class="text-[9px] text-red-500 font-bold tracking-[0.2em] uppercase mt-1">Admin Panel</p>
+<body id="app" class="bg-slate-50 flex h-screen overflow-hidden text-slate-800 sidebar-open">
+
+{{-- SIDEBAR --}}
+<aside id="sidebar"
+    class="w-72 bg-white h-full flex flex-col shrink-0 shadow-sm">
+
+    {{-- BRAND / LOGO (SEJAJAR NAVBAR) --}}
+    <div class="px-6 h-[76px] flex items-center bg-white">
+
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl overflow-hidden bg-white flex items-center justify-center border border-slate-200">
+                <img src="{{ asset('images/logo-cv.png') }}"
+                    class="w-full h-full object-contain">
+            </div>
+
+            <div>
+                <h1 class="text-[#1E3A8A] font-bold text-m leading-tight">
+                    Murni Digital Printing
+                </h1>
+                <p class="text-[10px] text-slate-400 uppercase tracking-widest">
+                    Admin Dashboard
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    {{-- MENU --}}
+    <nav class="p-4 space-y-2 border-t border-slate-200">
+
+        @php
+        $base = "flex items-center gap-3 px-4 py-3 rounded-xl transition text-sm font-semibold";
+        $active = $base . " bg-[#FACC15] text-[#1E3A8A] shadow-sm";
+        $inactive = $base . " text-slate-500 hover:bg-[#FEF9C3] hover:text-[#CA8A04]";
+        @endphp
+
+        <a href="{{ route('admin.dashboard') }}"
+        class="{{ request()->routeIs('admin.dashboard') ? $active : $inactive }}">
+            <svg class="w-6 h-6 flex-shrink-0 stroke-[1.8]" fill="none" stroke="currentColor">
+                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+            </svg>
+            Dashboard
+        </a>
+
+        <a href="{{ route('admin.categories.index') }}"
+        class="{{ request()->routeIs('admin.categories.*') ? $active : $inactive }}">
+            <svg class="w-6 h-6 flex-shrink-0 stroke-[1.8]" fill="none" stroke="currentColor">
+                <path d="M4 4h6l2 3h8v13H4z"/>
+            </svg>
+            Kategori
+        </a>
+
+        <a href="{{ route('admin.products.index') }}"
+        class="{{ request()->routeIs('admin.products.*') ? $active : $inactive }}">
+            <svg class="w-6 h-6 flex-shrink-0 stroke-[1.8]" fill="none" stroke="currentColor">
+                <path d="M20 7l-8-4-8 4 8 4 8-4zM4 10v6l8 4 8-4v-6"/>
+            </svg>
+            Produk
+        </a>
+
+        <a href="{{ route('admin.topsis.index') }}"
+        class="{{ request()->routeIs('admin.topsis.*') ? $active : $inactive }}">
+            <svg class="w-6 h-6 flex-shrink-0 stroke-[1.8]" fill="none" stroke="currentColor">
+                <path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4z"/>
+            </svg>
+            TOPSIS
+        </a>
+
+        <a href="{{ route('orders.index') }}"
+        class="{{ request()->routeIs('orders.*') ? $active : $inactive }}">
+            <svg class="w-5 h-5 flex-shrink-0 stroke-[1.8]" fill="none" stroke="currentColor">
+                <path d="M3 7h18M3 12h18M3 17h18"/>
+            </svg>
+            Transaksi
+        </a>
+
+    </nav>
+
+    {{-- USER --}}
+    <div class="mt-auto p-4 border-t border-slate-200">
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="w-full bg-[#EF4444] text-white hover:bg-red-600 transition px-4 py-3 rounded-xl text-xs font-bold uppercase shadow-sm">
+                Logout
+            </button>
+        </form>
+    </div>
+
+</aside>
+
+{{-- MAIN --}}
+<main id="main" class="flex-1 flex flex-col transition-sidebar w-full">
+
+    {{-- TOPBAR --}}
+    <header class="bg-white border-b border-slate-200 h-[76px] px-8 flex items-center justify-end shadow-sm relative">
+
+        {{-- GARIS PEMBATAS SIDEBAR (PERFECT ALIGN) --}}
+        <div class="absolute left-0 top-0 h-full w-px bg-slate-200"></div>
+
+        {{-- RIGHT --}}
+        <div class="flex items-center gap-6">
+
+            {{-- NOTIFICATION --}}
+            <div class="relative">
+                <button onclick="toggleNotif()"
+                    class="relative p-2.5 rounded-xl text-slate-500 hover:bg-slate-100 transition">
+
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor">
+                        <path stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 01-6 0"/>
+                    </svg>
+
+                    <span id="notifBadge"
+                        class="absolute -top-1 -right-1 bg-[#EF4444] text-white text-[9px] w-5 h-5 flex items-center justify-center rounded-full font-bold">
+                        0
+                    </span>
+                </button>
+
+                <div id="notifBox"
+                    class="hidden absolute right-0 mt-4 w-80 bg-white border border-slate-200 rounded-2xl shadow-lg z-50">
+
+                    <div class="p-4 border-b bg-slate-50">
+                        <p class="text-xs font-bold uppercase text-slate-600 tracking-widest">
+                            Notifikasi Transaksi
+                        </p>
+                    </div>
+
+                    <div class="max-h-72 overflow-y-auto">
+                        <a href="{{ route('orders.index') }}"
+                        class="flex items-center gap-3 p-4 hover:bg-slate-50 transition border-b">
+
+                            <div class="w-9 h-9 bg-[#1E3A8A]/10 text-[#1E3A8A] rounded-xl flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor">
+                                    <path stroke-width="2" d="M3 7h18M3 12h18M3 17h18"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-semibold text-slate-800">
+                                    Pesanan baru masuk
+                                </p>
+                                <p class="text-xs text-slate-400">
+                                    Klik untuk lihat transaksi
+                                </p>
+                            </div>
+
+                        </a>
+                    </div>
+
+                    <a href="{{ route('orders.index') }}"
+                    class="block text-center text-xs font-bold text-slate-500 p-3 hover:bg-slate-50">
+                        Lihat Semua
+                    </a>
+
                 </div>
             </div>
 
-            <nav class="space-y-2">
-                <p class="text-[10px] font-black text-gray-500 uppercase tracking-[0.3em] mb-4 ml-2">Menu Utama</p>
-                
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-3.5 bg-red-600 text-white rounded-2xl transition-all shadow-lg shadow-red-900/20 group">
-                    <span class="mr-3 text-lg group-hover:scale-110 transition-transform">📊</span>
-                    <span class="text-xs font-bold uppercase tracking-widest">Dashboard</span>
-                </a>
+            {{-- USER --}}
+            <div class="flex items-center gap-3 pl-5 border-l border-slate-200">
 
-                <a href="{{ route('admin.products.index') }}" class="flex items-center px-4 py-3.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-2xl transition-all group">
-                    <span class="mr-3 text-lg group-hover:scale-110 transition-transform">📦</span>
-                    <span class="text-xs font-bold uppercase tracking-widest">Produk</span>
-                </a>
+                <div class="text-right hidden md:block">
+                    <p class="text-sm font-bold text-slate-900">
+                        {{ auth()->user()->name }}
+                    </p>
+                    <p class="text-xs text-[#FACC15] font-bold uppercase tracking-widest">
+                        Admin
+                    </p>
+                </div>
 
-                <a href="{{ route('admin.categories.index') }}" class="flex items-center px-4 py-3.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-2xl transition-all group">
-                    <span class="mr-3 text-lg group-hover:scale-110 transition-transform">📂</span>
-                    <span class="text-xs font-bold uppercase tracking-widest">Kategori</span>
-                </a>
-
-                <a href="{{ route('rekomendasi') }}" class="flex items-center px-4 py-3.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-2xl transition-all group">
-                    <span class="mr-3 text-lg group-hover:scale-110 transition-transform">⚖️</span>
-                    <span class="text-xs font-bold uppercase tracking-widest">TOPSIS</span>
-                </a>
-
-                <a href="{{ route('orders.index') }}" class="flex items-center px-4 py-3.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-2xl transition-all group">
-                    <span class="mr-3 text-lg group-hover:scale-110 transition-transform">💳</span>
-                    <span class="text-xs font-bold uppercase tracking-widest">Transaksi</span>
-                </a>
-            </nav>
-        </div>
-
-        <div class="mt-auto p-8 border-t border-white/5 bg-black/20">
-            <div class="flex items-center space-x-3 mb-6">
-                <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white font-bold border border-white/10">
+                <div class="w-10 h-10 bg-[#1E3A8A] rounded-xl flex items-center justify-center text-white font-bold shadow-sm">
                     {{ substr(auth()->user()->name, 0, 1) }}
                 </div>
-                <div class="overflow-hidden">
-                    <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Administrator</p>
-                    <p class="text-xs font-bold text-white truncate">{{ auth()->user()->name }}</p>
-                </div>
+
             </div>
-            
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="w-full flex items-center justify-center px-4 py-3 bg-red-600/10 text-red-500 hover:bg-red-600 hover:text-white rounded-xl transition-all text-[10px] font-black uppercase tracking-widest">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                    </svg>
-                    Logout System
-                </button>
-            </form>
+
         </div>
-    </aside>
+    </header>
 
-    {{-- Main Content --}}
-    <main class="flex-1 flex flex-col overflow-hidden">
-        {{-- Top Header --}}
-        <header class="bg-white border-b border-gray-100 px-10 py-6 flex justify-between items-center shrink-0">
-            <div class="flex items-center space-x-4">
-                <a href="{{ url('/') }}" class="text-[10px] font-black text-gray-400 uppercase tracking-widest hover:text-red-600 transition-colors flex items-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                    Lihat Website Utama
-                </a>
-            </div>
-            <div class="flex items-center space-x-6">
-                <div class="text-right">
-                    <p class="text-[9px] text-gray-400 font-bold uppercase tracking-[0.2em] mb-1">Status Server</p>
-                    <div class="flex items-center text-[10px] font-black text-green-600 uppercase">
-                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2 animate-pulse"></span>
-                        Terhubung Online
-                    </div>
-                </div>
-            </div>
-        </header>
+    {{-- CONTENT --}}
+    <div class="flex-1 overflow-y-auto p-8 bg-slate-50 space-y-8">
+        @yield('header')
+        @yield('content')
+    </div>
 
-        {{-- Scrollable Content Area --}}
-        <div class="flex-1 overflow-y-auto p-10 bg-[#f8f9fa] custom-scrollbar space-y-8">
-            @yield('header')
-            @yield('content')
-        </div>
-    </main>
+</main>
 
-    <style>
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
-    </style>
+{{-- SCRIPT --}}
+<script>
+function toggleNotif() {
+    document.getElementById('notifBox').classList.toggle('hidden');
+}
+
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('#notifBox') && !e.target.closest('button')) {
+        document.getElementById('notifBox').classList.add('hidden');
+    }
+});
+
+async function loadNotif() {
+    try {
+        const res = await fetch('/admin/notifications/count');
+        const data = await res.json();
+        const badge = document.getElementById('notifBadge');
+
+        if (data.count > 0) {
+            badge.style.display = 'flex';
+            badge.innerText = data.count;
+        } else {
+            badge.style.display = 'none';
+        }
+    } catch (err) {}
+}
+
+loadNotif();
+setInterval(loadNotif, 10000);
+</script>
+
 </body>
 </html>

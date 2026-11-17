@@ -277,7 +277,7 @@
                 "plural",
                 "singular",
                 "strings",
-                "uppercase",
+                "capitalize",
                 "words"
             ],
             "support": {

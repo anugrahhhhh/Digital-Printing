@@ -12,8 +12,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                     </div>
-                    <h2 class="text-2xl font-black text-gray-900 tracking-tighter uppercase">Verifikasi Email</h2>
-                    <p class="text-[10px] font-bold text-yellow-900 uppercase tracking-[0.2em] mt-1">Satu langkah lagi untuk mulai</p>
+                    <h2 class="text-2xl font-black text-gray-900 tracking-tighter capitalize">Verifikasi Email</h2>
+                    <p class="text-[10px] font-bold text-yellow-900 capitalize tracking-[0.2em] mt-1">Satu langkah lagi untuk mulai</p>
                 </div>
             </div>
 
@@ -23,7 +23,7 @@
                 </div>
 
                 @if (session('status') == 'verification-link-sent')
-                    <div class="mb-8 p-4 bg-green-50 rounded-2xl border border-green-100 text-xs font-bold text-green-600 uppercase tracking-widest leading-relaxed">
+                    <div class="mb-8 p-4 bg-green-50 rounded-2xl border border-green-100 text-xs font-bold text-green-600 capitalize tracking-widest leading-relaxed">
                         {{ __('Tautan verifikasi baru telah dikirimkan ke alamat email yang Anda berikan saat pendaftaran.') }}
                     </div>
                 @endif
@@ -31,14 +31,14 @@
                 <div class="space-y-4">
                     <form method="POST" action="{{ route('verification.send') }}">
                         @csrf
-                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white py-5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all shadow-xl shadow-red-100 transform active:scale-95">
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white py-5 rounded-2xl font-black text-xs capitalize tracking-widest transition-all shadow-xl shadow-red-100 transform active:scale-95">
                             Kirim Ulang Email Verifikasi
                         </button>
                     </form>
 
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="text-[10px] font-bold text-gray-400 uppercase tracking-widest hover:text-red-600 transition-colors">
+                        <button type="submit" class="text-[10px] font-bold text-gray-400 capitalize tracking-widest hover:text-red-600 transition-colors">
                             Logout
                         </button>
                     </form>

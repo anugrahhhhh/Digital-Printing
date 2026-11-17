@@ -15,30 +15,30 @@
                     </svg>
                 </div>
 
-                <h2 class="text-4xl font-black text-gray-900 uppercase tracking-tighter mb-4">Pembayaran Berhasil!</h2>
+                <h2 class="text-4xl font-black text-gray-900 capitalize tracking-tighter mb-4">Pembayaran Berhasil!</h2>
                 <p class="text-gray-500 text-lg font-medium max-w-md mx-auto leading-relaxed">Terima kasih, Anugrah! Pembayaran Anda telah kami terima dan pesanan akan segera diproses oleh tim produksi kami.</p>
 
                 <div class="grid grid-cols-2 gap-6 mt-12 mb-12">
                     <div class="bg-gray-50 rounded-3xl p-6 border border-gray-100 text-left">
-                        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Kode Pesanan</p>
-                        <p class="text-lg font-black text-blue-600 uppercase tracking-tight">{{ $transaction->order_code }}</p>
+                        <p class="text-[9px] font-black text-gray-400 capitalize tracking-widest mb-1">Kode Pesanan</p>
+                        <p class="text-lg font-black text-blue-600 capitalize tracking-tight">{{ $transaction->order_code }}</p>
                     </div>
                     <div class="bg-gray-50 rounded-3xl p-6 border border-gray-100 text-left">
-                        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Dibayar</p>
-                        <p class="text-lg font-black text-gray-900 uppercase tracking-tight">Rp {{ number_format($transaction->total_price, 0, ',', '.') }}</p>
+                        <p class="text-[9px] font-black text-gray-400 capitalize tracking-widest mb-1">Total Dibayar</p>
+                        <p class="text-lg font-black text-gray-900 capitalize tracking-tight">Rp {{ number_format($transaction->total_price, 0, ',', '.') }}</p>
                     </div>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="{{ route('home') }}" class="px-10 py-5 bg-[#1a1c23] text-white font-black rounded-2xl text-xs uppercase tracking-[0.2em] hover:bg-red-600 transition-all shadow-xl shadow-gray-200">
+                    <a href="{{ route('home') }}" class="px-10 py-5 bg-[#1a1c23] text-white font-black rounded-2xl text-xs capitalize tracking-[0.2em] hover:bg-red-600 transition-all shadow-xl shadow-gray-200">
                         Kembali ke Beranda
                     </a>
-                    <a href="{{ route('orders.show', $transaction->id) }}" class="px-10 py-5 bg-white text-gray-900 border-2 border-gray-100 font-black rounded-2xl text-xs uppercase tracking-[0.2em] hover:border-blue-600 transition-all">
+                    <a href="{{ route('orders.show', $transaction->id) }}" class="px-10 py-5 bg-white text-gray-900 border-2 border-gray-100 font-black rounded-2xl text-xs capitalize tracking-[0.2em] hover:border-blue-600 transition-all">
                         Lihat Detail Pesanan
                     </a>
                 </div>
 
-                <p class="mt-12 text-[10px] font-bold text-gray-400 uppercase tracking-[0.3em]">
+                <p class="mt-12 text-[10px] font-bold text-gray-400 capitalize tracking-[0.3em]">
                     CV Anugrah Murni Sejati
                 </p>
             </div>

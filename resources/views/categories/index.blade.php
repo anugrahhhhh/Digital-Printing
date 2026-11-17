@@ -3,10 +3,10 @@
 @section('header')
     <div class="flex items-center justify-between">
         <div>
-            <h2 class="text-3xl font-black text-gray-900 tracking-tighter uppercase">Manajemen Kategori</h2>
-            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Kelola data kategori, sub-kategori, dan gambar</p>
+            <h2 class="text-3xl font-black text-gray-900 tracking-tighter capitalize">Manajemen Kategori</h2>
+            <p class="text-[10px] font-bold text-gray-400 capitalize tracking-widest mt-1">Kelola data kategori, sub-kategori, dan gambar</p>
         </div>
-        <a href="{{ route('categories.create') }}" class="px-6 py-3 bg-red-600 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-red-700 hover:scale-105 transition-all shadow-lg shadow-red-200">
+        <a href="{{ route('categories.create') }}" class="px-6 py-3 bg-red-600 text-white text-[10px] font-black capitalize tracking-widest rounded-xl hover:bg-red-700 hover:scale-105 transition-all shadow-lg shadow-red-200">
             Tambah Kategori +
         </a>
     </div>
@@ -15,7 +15,7 @@
 @section('content')
 <div class="space-y-8">
     @if(session('success'))
-        <div class="bg-green-500 text-white p-4 rounded-2xl text-[12px] font-black uppercase tracking-widest shadow-lg shadow-green-100 animate-fade-in">
+        <div class="bg-green-500 text-white p-4 rounded-2xl text-[12px] font-black capitalize tracking-widest shadow-lg shadow-green-100 animate-fade-in">
             {{ session('success') }}
         </div>
     @endif
@@ -23,19 +23,19 @@
     {{-- Categories Table --}}
     <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden">
         <div class="p-8 border-b border-gray-50">
-            <h3 class="text-xl font-black text-gray-900 uppercase tracking-tighter">Daftar Kategori</h3>
-            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Semua tingkat kategori</p>
+            <h3 class="text-xl font-black text-gray-900 capitalize tracking-tighter">Daftar Kategori</h3>
+            <p class="text-[10px] font-bold text-gray-400 capitalize tracking-widest mt-1">Semua tingkat kategori</p>
         </div>
         
         <div class="overflow-x-auto">
             <table class="w-full">
                 <thead class="bg-gray-50/50 border-b border-gray-50">
                     <tr>
-                        <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 uppercase tracking-widest">Gambar</th>
-                        <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 uppercase tracking-widest">Nama Kategori</th>
-                        <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 uppercase tracking-widest">Parent</th>
-                        <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 uppercase tracking-widest">Slug</th>
-                        <th class="px-8 py-4 text-right text-[10px] font-black text-gray-400 uppercase tracking-widest">Aksi</th>
+                        <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 capitalize tracking-widest">Gambar</th>
+                        <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 capitalize tracking-widest">Nama Kategori</th>
+                        <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 capitalize tracking-widest">Parent</th>
+                        <th class="px-8 py-4 text-left text-[10px] font-black text-gray-400 capitalize tracking-widest">Slug</th>
+                        <th class="px-8 py-4 text-right text-[10px] font-black text-gray-400 capitalize tracking-widest">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-50">
@@ -47,15 +47,15 @@
                             </div>
                         </td>
                         <td class="px-8 py-6">
-                            <span class="text-[14px] font-black text-gray-800 uppercase tracking-tighter">{{ $category->name }}</span>
+                            <span class="text-[14px] font-black text-gray-800 capitalize tracking-tighter">{{ $category->name }}</span>
                         </td>
                         <td class="px-8 py-6">
                             @if($category->parent)
-                                <span class="px-4 py-1 bg-red-50 text-[10px] font-black text-red-600 rounded-full uppercase tracking-widest">
+                                <span class="px-4 py-1 bg-red-50 text-[10px] font-black text-red-600 rounded-full capitalize tracking-widest">
                                     {{ $category->parent->name }}
                                 </span>
                             @else
-                                <span class="px-4 py-1 bg-gray-100 text-[10px] font-black text-gray-500 rounded-full uppercase tracking-widest">
+                                <span class="px-4 py-1 bg-gray-100 text-[10px] font-black text-gray-500 rounded-full capitalize tracking-widest">
                                     Root / Utama
                                 </span>
                             @endif
@@ -82,7 +82,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="px-8 py-12 text-center text-gray-400 text-[12px] font-bold uppercase tracking-widest">Tidak ada kategori</td>
+                        <td colspan="5" class="px-8 py-12 text-center text-gray-400 text-[12px] font-bold capitalize tracking-widest">Tidak ada kategori</td>
                     </tr>
                     @endforelse
                 </tbody>

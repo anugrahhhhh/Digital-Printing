@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Criteria;
 use App\Models\TopsisResult;
+use App\Models\TopsisLog;
 use App\Models\ProductSpecification;
 use App\Services\TopsisService;
 use Illuminate\Http\Request;
@@ -25,7 +26,7 @@ class TopsisController extends Controller
      */
     public function index()
     {
-        $categories = Category::all();
+        $categories = Category::whereNull('parent_id')->get();
         $criterias = Criteria::all();
         
         return view('pages.public.rekomendasi', compact('categories', 'criterias'));
@@ -107,46 +108,68 @@ class TopsisController extends Controller
     /**
      * Handle TOPSIS calculation.
      */
-    public function calculate(Request $request, $id)
+    public function calculate(Request $request)
     {
-        // $id can be either productId or categoryId depending on the context
-        // In our complex flow, we'll try to get all specifications relevant to the selection
         try {
             $request->validate([
                 'weights' => 'required|array',
-                'type' => 'required|in:product,category',
+                'category_id' => 'required|exists:categories,id',
             ]);
 
-            if ($request->type === 'product') {
-                $specifications = ProductSpecification::where('product_id', $id)->get();
-            } else {
-                $categoryIds = Category::where('id', $id)
-                    ->orWhere('parent_id', $id)
-                    ->pluck('id');
-                $productIds = Product::whereIn('category_id', $categoryIds)->pluck('id');
-                $specifications = ProductSpecification::whereIn('product_id', $productIds)->get();
-            }
-            
+            // Get category ID from request
+            $categoryId = $request->input('category_id');
+
+            // Get all category IDs including sub-categories
+            $categoryIds = Category::where('id', $categoryId)
+                ->orWhere('parent_id', $categoryId)
+                ->pluck('id');
+
+            $productIds = Product::whereIn('category_id', $categoryIds)->pluck('id');
+
+            $specifications = ProductSpecification::whereIn('product_id', $productIds)->get();
+
             if ($specifications->isEmpty()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Tidak ditemukan spesifikasi untuk pilihan ini.'
-                ], 422);
+                    'message' => 'Tidak ada spesifikasi yang ditemukan untuk kategori ini.'
+                ]);
             }
 
             $criterias = Criteria::all();
-            $rawWeights = $request->weights;
+            
+            // Ambil bobot dari request, pastikan formatnya benar
+            $rawWeights = $request->input('weights', []);
             $weights = [];
 
             foreach ($criterias as $criteria) {
+                // Gunakan bobot dari request jika ada, jika tidak default ke 1.0
                 $weights[$criteria->id] = isset($rawWeights[$criteria->id]) && is_numeric($rawWeights[$criteria->id])
                     ? (float)$rawWeights[$criteria->id]
-                    : 3.0;
+                    : 1.0;
             }
 
-            $results = $this->topsisService->calculate($specifications, $weights, $criterias);
+            // DEBUG: Log incoming weights to verify
+            \Log::info('TOPSIS Raw Weights:', (array)$rawWeights);
+            \Log::info('TOPSIS Processed Weights:', $weights);
+            \Log::info('TOPSIS Category ID:', ['category_id' => $categoryId]);
+            \Log::info('TOPSIS Product Count:', ['count' => $productIds->count()]);
 
-            // Optional: Save results for authenticated users
+            $topsis = $this->topsisService->calculate($specifications, $weights, $criterias);
+            $results = collect($topsis['results']);
+            
+            // Simpan log perhitungan untuk admin
+            try {
+                TopsisLog::create([
+                    'user_id' => Auth::id(),
+                    'category_id' => $categoryId,
+                    'weights' => $weights,
+                    'full_calculation' => $topsis
+                ]);
+            } catch (\Exception $e) {
+                \Log::error('Gagal menyimpan log TOPSIS: ' . $e->getMessage());
+            }
+
+            // Optional: Save results for authenticated users (Top 5)
             if (Auth::check() && $results->isNotEmpty()) {
                 foreach ($results->take(5) as $index => $res) {
                     try {
@@ -168,15 +191,49 @@ class TopsisController extends Controller
             }
 
             // Transform results to include more details for frontend
-            $formattedResults = $results->map(function($res) {
+            $formattedResults = $results->map(function($res) use ($topsis, $criterias) {
                 $spec = ProductSpecification::with('product.category')->find($res['specification_id']);
+                
+                // Get matrix values for this spec ordered by criteria name to ensure C1-C5 consistency
+                // C1: Harga, C2: Kualitas Warna, C3: Daya Tahan, C4: Tekstur Bahan, C5: Ukuran Cetak
+                $matrixMap = [
+                    'Harga' => 'C1',
+                    'Kualitas Warna' => 'C2',
+                    'Daya Tahan' => 'C3',
+                    'Tekstur Bahan' => 'C4',
+                    'Ukuran Cetak' => 'C5'
+                ];
+
+                $matrixValues = [];
+                foreach ($matrixMap as $name => $code) {
+                    $criteria = $criterias->first(function($c) use ($name) {
+                        return trim($c->name) === $name;
+                    });
+                    
+                    // Get raw value from spec model based on mapping in TopsisService
+                    $column = match (trim($name)) {
+                        'Harga' => 'harga',
+                        'Kualitas Warna' => 'kualitas_warna',
+                        'Daya Tahan' => 'daya_tahan',
+                        'Tekstur Bahan' => 'tekstur_bahan',
+                        'Ukuran Cetak' => 'ukuran_cetak',
+                        default => null
+                    };
+
+                    $matrixValues[$code] = $column ? $spec->$column : 0;
+                }
+                
                 return [
-                    'preference_value' => round($res['preference_value'] * 100, 2),
+                    'preference_value' => number_format($res['preference_value'], 4),
                     'specification' => $spec,
                     'product_name' => $spec->product->name,
                     'category_name' => $spec->product->category->name,
                     'image' => $spec->product->image_url,
-                    'description' => $spec->description,
+                    'material' => $spec->material,
+                    'size' => $spec->size,
+                    'finishing' => $spec->finishing,
+                    'price' => $spec->harga,
+                    'matrix' => $matrixValues, // Now an object: {C1: x, C2: y, ...}
                     'details' => [
                         'Harga' => 'Rp ' . number_format($spec->harga, 0, ',', '.'),
                         'Kualitas' => $spec->kualitas_warna . '/5',
@@ -189,7 +246,18 @@ class TopsisController extends Controller
 
             return response()->json([
                 'success' => true,
-                'results' => $formattedResults
+
+                // hasil utama
+                'results' => $formattedResults,
+
+                // 🔥 DETAIL PERHITUNGAN TOPSIS
+                'debug' => [
+                    'matrix' => $topsis['matrix'],
+                    'normalized_matrix' => $topsis['normalized_matrix'],
+                    'weighted_matrix' => $topsis['weighted_matrix'],
+                    'ideal_positive' => $topsis['ideal_positive'],
+                    'ideal_negative' => $topsis['ideal_negative'],
+                ]
             ]);
 
         } catch (\Exception $e) {

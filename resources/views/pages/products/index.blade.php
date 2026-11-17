@@ -1,210 +1,338 @@
 @extends('layouts.guest')
 
 @section('content')
-<div class="container mx-auto px-6 py-12">
-    
-    {{-- Header Section --}}
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-            <span class="text-red-600 font-black text-xs uppercase tracking-[0.3em]">Katalog Terlengkap</span>
-            <h1 class="text-4xl md:text-5xl font-black text-gray-800 tracking-tighter mt-2 uppercase">Produk <span class="text-red-600">Unggulan</span></h1>
-        </div>
-        <p class="text-gray-500 text-sm max-w-md font-medium leading-relaxed">
-            Temukan berbagai solusi cetak digital berkualitas tinggi. Mulai dari banner, stiker, hingga media promosi kustom lainnya.
-        </p>
-    </div>
 
-    {{-- Smart Recommendation Entry (TOPSIS) --}}
-    <div class="bg-gradient-to-r from-gray-900 via-red-950 to-gray-900 rounded-[2.5rem] p-10 md:p-14 mb-16 shadow-2xl relative overflow-hidden group">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-red-600 rounded-full blur-[120px] opacity-10 -mr-48 -mt-48 group-hover:opacity-20 transition-opacity duration-700"></div>
-        <div class="absolute bottom-0 left-0 w-64 h-64 bg-yellow-600 rounded-full blur-[100px] opacity-5 -ml-32 -mb-32"></div>
-        
-        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
-            <div class="max-w-2xl">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="px-3 py-1 bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] font-black uppercase tracking-widest rounded-full">New Feature</span>
-                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>
-                </div>
-                <h2 class="text-3xl md:text-4xl font-black text-white mb-6 tracking-tighter uppercase leading-tight">
-                    Bingung Memilih <br> Spesifikasi <span class="text-red-500">Terbaik</span>?
-                </h2>
-                <p class="text-gray-400 text-lg font-light leading-relaxed mb-8">
-                    Gunakan fitur **Rekomendasi Cerdas** kami. Sistem akan menghitung spesifikasi paling optimal berdasarkan budget dan kebutuhan kualitas Anda secara matematis.
-                </p>
-                <a href="{{ route('rekomendasi') }}" class="inline-flex items-center gap-4 bg-white text-gray-900 px-10 py-4 rounded-full font-black text-xs uppercase tracking-widest hover:bg-yellow-400 transition-all transform hover:-translate-y-1 shadow-xl">
-                    Coba Rekomendasi Pintar
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                </a>
-            </div>
-            <div class="hidden lg:block w-72 h-72 relative">
-                <div class="absolute inset-0 bg-red-600 rounded-[3rem] rotate-12 opacity-20 animate-pulse"></div>
-                <div class="absolute inset-0 bg-white/10 backdrop-blur-xl rounded-[3rem] flex items-center justify-center border border-white/20 shadow-2xl">
-                    <div class="text-center">
-                        <div class="text-5xl mb-4">🤖</div>
-                        <p class="text-white font-black text-[10px] uppercase tracking-widest">AI Recommendation</p>
-                        <p class="text-red-500 font-bold text-[8px] uppercase tracking-[0.3em] mt-1">Based on TOPSIS</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="w-full space-y-14 font-sans text-slate-800">
 
-    {{-- Category Selection UI --}}
-    <div class="mb-16">
-        <div class="flex items-center justify-between mb-8">
+    {{-- ================= HEADER ================= --}}
+    <section class="space-y-6">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+
             <div>
-                <h3 class="text-xl font-black text-gray-900 uppercase tracking-tighter">Kategori Utama</h3>
-                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Daftar kategori level teratas</p>
+                <p class="text-[10px] font-black uppercase tracking-[0.35em] text-[#FACC15]">
+                    Katalog Digital Printing
+                </p>
+
+                <h1 class="text-3xl md:text-5xl font-black text-[#1E3A8A] tracking-tight leading-tight">
+                    Produk <span class="text-[#FACC15]">Unggulan</span>
+                </h1>
+
+                <p class="text-sm text-slate-500 mt-2 max-w-xl leading-relaxed">
+                    Temukan produk digital printing berkualitas tinggi dengan harga terbaik dan proses cepat.
+                </p>
             </div>
-            <div class="flex gap-2">
-                <button class="w-10 h-10 rounded-full border border-gray-100 flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white transition-all shadow-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                    </svg>
-                </button>
-                <button class="w-10 h-10 rounded-full border border-gray-100 flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white transition-all shadow-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
-                </button>
+
+            {{-- QUICK INFO --}}
+            <div class="hidden md:flex gap-4">
+
+                <div class="bg-white border border-slate-200 rounded-2xl px-5 py-4 shadow-sm">
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400">Total Produk</p>
+                    <p class="text-lg font-black text-[#1E3A8A]">{{ $products->total() ?? 0 }}</p>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl px-5 py-4 shadow-sm">
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400">Kategori</p>
+                    <p class="text-lg font-black text-[#EF4444]">{{ $products->total() ?? 0 }}</p>
+                    @if(isset($selectedCategory))
+                        <p class="text-sm text-slate-500">Kategori: {{ $selectedCategory->name }}</p>
+                    @endif
+                </div>
+
             </div>
+
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-6">
-            @php
-                $categoryIcons = [
-                    'Banner' => '🚩',
-                    'Brosur' => '📄',
-                    'Kalender' => '📅',
-                    'Kartu Nama' => '💳',
-                    'Poster' => '🖼️',
-                    'Stiker' => '🏷️',
-                    'Undangan' => '✉️'
-                ];
-            @endphp
-            @foreach ($categories as $category)
-                <a href="{{ route('products.index', ['category' => $category->id]) }}#products-list" 
-                   class="group flex flex-col items-center p-6 bg-white border {{ request('category') == $category->id ? 'border-red-600 bg-red-50' : 'border-gray-100 shadow-sm' }} rounded-[2rem] hover:shadow-xl hover:border-red-200 transition-all text-center">
-                    <div class="w-16 h-16 {{ request('category') == $category->id ? 'bg-red-600 text-white' : 'bg-gray-50 text-gray-400' }} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition-all duration-500 shadow-sm overflow-hidden">
-                        <img src="{{ $category->image_url }}" class="w-full h-full object-cover" alt="{{ $category->name }}">
-                    </div>
-                    <span class="text-[10px] font-black {{ request('category') == $category->id ? 'text-red-600' : 'text-gray-800' }} uppercase tracking-widest group-hover:text-red-600 transition-colors leading-tight">
-                        {{ $category->name }}
-                    </span>
-                </a>
-            @endforeach
+    </section>
+
+    {{-- ================= ACTION BAR ================= --}}
+    <section class="flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+
+        <div class="relative flex-1">
+
+            <input type="text"
+                   id="search-input"
+                   value="{{ request('search') }}"
+                   placeholder="Cari produk..."
+                   onkeyup="handleSearch(event)"
+                   class="w-full pl-12 pr-6 py-4 rounded-2xl border border-slate-200
+                          focus:ring-2 focus:ring-[#FACC15]/30 focus:border-[#FACC15]
+                          outline-none transition shadow-sm">
+
+            <i data-lucide="search"
+               class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
         </div>
-    </div>
 
-    {{-- Filters --}}
-    <div class="flex flex-wrap items-center gap-4 mb-12">
-        <form action="{{ route('products.index') }}" method="GET" class="flex flex-wrap items-center gap-4 w-full">
-            <div class="relative flex-1 min-w-[300px]">
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari produk digital printing..." 
-                       class="w-full pl-12 pr-6 py-4 bg-white border border-gray-100 rounded-2xl text-sm focus:ring-2 focus:ring-red-100 focus:border-red-600 transition-all shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-            </div>
-            
-            <select name="category" class="px-6 py-4 bg-white border border-gray-100 rounded-2xl text-sm font-bold text-gray-700 focus:ring-2 focus:ring-red-100 focus:border-red-600 transition-all shadow-sm outline-none appearance-none cursor-pointer pr-12">
-                <option value="">Semua Kategori</option>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
-                        {{ $category->name }}
-                    </option>
-                @endforeach
-            </select>
+        <button onclick="applyFilters()"
+                class="px-8 py-4 bg-[#1E3A8A] text-white rounded-2xl
+                       text-[10px] font-black uppercase tracking-widest
+                       hover:bg-[#FACC15] hover:text-[#1E3A8A]
+                       transition shadow-sm flex items-center gap-2 justify-center">
 
-            <button type="submit" class="bg-gray-900 text-white px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-red-600 transition-all shadow-lg active:scale-95">
-                Filter
-            </button>
-        </form>
-    </div>
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            Filter
 
-    {{-- Product Grid --}}
-    <div id="products-list" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 scroll-mt-24">
-        @forelse ($products as $product)
-            <div class="group bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col h-full relative">
-                {{-- Badge --}}
-                <div class="absolute top-4 left-4 z-10">
-                    <span class="bg-white/90 backdrop-blur-sm text-gray-900 text-[8px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">
-                        {{ $product->category->name }}
-                    </span>
-                </div>
+        </button>
 
-                {{-- Image --}}
-                <div class="relative aspect-[4/3] overflow-hidden bg-gray-50">
-                    <img src="{{ $product->image_url }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="{{ $product->name }}">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                </div>
+    </section>
 
-                {{-- Content --}}
-                <div class="p-8 flex flex-col flex-1">
-                    <h3 class="font-black text-xl text-gray-800 mb-3 group-hover:text-red-600 transition-colors uppercase tracking-tighter leading-tight">
-                        {{ $product->name }}
-                    </h3>
-                    <p class="text-gray-500 text-sm mb-6 line-clamp-2 font-medium leading-relaxed">
-                        {{ $product->description ?? 'Solusi cetak digital berkualitas tinggi dengan pengerjaan profesional dan cepat.' }}
-                    </p>
+    {{-- ================= CATEGORY (SLIDER VERSION) ================= --}}
+<section class="space-y-8 font-sans text-slate-800 bg-gradient-to-b from-slate-50 via-white to-slate-100 px-3 py-6 rounded-2xl">
 
-                    <div class="mt-auto pt-6 border-t border-gray-50 flex items-center justify-between">
-                        <div>
-                            <p class="text-[8px] font-bold text-gray-400 uppercase tracking-widest mb-1">Mulai Dari</p>
-                            <p class="text-lg font-black text-red-600 tracking-tighter">
-                                Rp{{ number_format($product->specifications->min('harga') ?? 0) }}
-                            </p>
-                        </div>
-                        <a href="{{ route('products.show', $product->id) }}" class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white transition-all transform active:scale-95 group/btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        @empty
-            <div class="col-span-full py-20 text-center">
-                <div class="text-6xl mb-6">🔍</div>
-                <h3 class="text-xl font-black text-gray-800 uppercase tracking-tighter">Produk Tidak Ditemukan</h3>
-                <p class="text-gray-500 mt-2 font-medium">Coba gunakan kata kunci pencarian yang lain.</p>
-            </div>
-        @endforelse
-    </div>
+    {{-- HEADER --}}
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
 
-    {{-- Bottom Support --}}
-    <div class="mt-24 text-center">
-        <p class="text-gray-400 font-bold text-xs uppercase tracking-[0.3em] mb-4">Masih Butuh Bantuan?</p>
-        <a href="https://wa.me/6285321300300" class="inline-flex items-center gap-3 text-gray-800 hover:text-red-600 font-black text-lg tracking-tighter transition-colors uppercase">
-            Hubungi Customer Service Kami
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
+        <div>
+            <h2 class="text-2xl md:text-3xl font-black text-[#1E3A8A] tracking-tight capitalize">
+                Kategori Produk
+            </h2>
+            <p class="text-sm text-slate-500 mt-1 tracking-widest">
+                Pilih kategori sesuai kebutuhan cetak Anda
+            </p>
+        </div>
+
+        <a href="{{ route('products.index') }}"
+           class="inline-flex items-center justify-center
+                  bg-[#FACC15] text-[#1E3A8A]
+                  px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest
+                  hover:bg-yellow-400 hover:shadow-md
+                  transition-all duration-300 w-fit">
+            Lihat Semua
         </a>
-    </div>
-</div>
-@push('scripts')
-<script>
-    // Smooth scroll for anchors
-    window.addEventListener('load', () => {
-        if (window.location.hash) {
-            const element = document.querySelector(window.location.hash);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-    });
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
+    </div>
+
+    {{-- CONTENT --}}
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+        {{-- CONTENT HEADER --}}
+        <div class="p-5 border-b border-slate-200 bg-slate-50">
+            <h3 class="text-xs font-black uppercase tracking-widest text-slate-500">
+                Daftar Kategori
+            </h3>
+            <p class="text-xs text-slate-400 mt-1 uppercase tracking-widest">
+                Geser untuk melihat semua kategori
+            </p>
+        </div>
+
+        {{-- SLIDER --}}
+        <div class="p-6">
+
+            <div class="relative group">
+
+                {{-- LEFT --}}
+                <button onclick="scrollCategory(-1)"
+                        class="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-10
+                               bg-white border border-slate-200 shadow-md
+                               w-10 h-10 rounded-full items-center justify-center
+                               hover:bg-[#FACC15] transition">
+                    ‹
+                </button>
+
+                {{-- SCROLL --}}
+                <div id="categorySlider"
+                     class="flex gap-5 overflow-x-auto scroll-smooth px-2 py-2 no-scrollbar">
+
+                    {{-- ALL CATEGORY --}}
+                    <a href="{{ route('products.index') }}"
+                       data-category-id="all"
+                       class="flex-shrink-0 w-44 p-5 rounded-2xl border transition block text-center
+                              {{ !isset($selectedCategory) ? 'border-[#FACC15] bg-[#FACC15]/10' : 'border-slate-200 bg-white' }}">
+
+                        <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden bg-slate-100 flex items-center justify-center">
+                            <i data-lucide="layout-grid" class="w-7 h-7 text-[#1E3A8A]"></i>
+                        </div>
+
+                        <p class="text-[11px] font-black mt-3 uppercase tracking-widest text-slate-700">
+                            Semua
+                        </p>
+
+                        <span class="mt-2 inline-flex items-center px-3 py-1 rounded-full
+                                     text-[10px] font-bold uppercase tracking-widest
+                                     bg-[#1E3A8A] text-white">
+                            {{ $categories->sum('products_count') ?? 0 }} Produk
+                        </span>
+
+                    </a>
+
+                    {{-- CATEGORY LIST --}}
+                    @foreach ($categories as $cat)
+
+                        @php
+                            $active = isset($selectedCategory) && $selectedCategory->id == $cat->id;
+                        @endphp
+
+                        <a href="{{ route('products.byCategory', $cat->id) }}"
+                           data-category-id="{{ $cat->id }}"
+                           class="flex-shrink-0 w-44 p-5 rounded-2xl border transition block text-center
+                                  hover:border-[#FACC15]/60 hover:shadow-md
+                                  {{ $active ? 'border-[#FACC15] bg-[#FACC15]/10' : 'border-slate-200 bg-white' }}">
+
+                            {{-- IMAGE --}}
+                            <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden bg-slate-100">
+                                <img src="{{ $cat->image_url }}" class="w-full h-full object-cover">
+                            </div>
+
+                            {{-- NAME --}}
+                            <p class="text-[11px] font-black mt-3 uppercase tracking-widest
+                                      {{ $active ? 'text-[#1E3A8A]' : 'text-slate-700' }}">
+                                {{ $cat->name }}
+                            </p>
+
+                            {{-- COUNT --}}
+                            <span class="mt-2 inline-flex items-center px-3 py-1 rounded-full
+                                         text-[10px] font-bold uppercase tracking-widest
+                                         {{ $active ? 'bg-[#1E3A8A] text-white' : 'bg-[#1E3A8A] text-white' }}">
+                                {{ $cat->products_count }} Produk
+                            </span>
+
+                        </a>
+
+                    @endforeach
+
+                </div>
+
+                {{-- RIGHT --}}
+                <button onclick="scrollCategory(1)"
+                        class="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-10
+                               bg-white border border-slate-200 shadow-md
+                               w-10 h-10 rounded-full items-center justify-center
+                               hover:bg-[#FACC15] transition">
+                    ›
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    {{-- AUTO SCROLL TO ACTIVE CATEGORY --}}
+    @if(isset($selectedCategory))
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const slider = document.getElementById("categorySlider");
+            const activeId = "{{ $selectedCategory->id }}";
+
+            const activeCard = document.querySelector(`[data-category-id="${activeId}"]`);
+
+            if (slider && activeCard) {
+                slider.scrollTo({
+                    left: activeCard.offsetLeft - 50,
+                    behavior: "smooth"
+                });
+            }
         });
-    });
+    </script>
+    @endif
+
+
+    {{-- ================= PRODUCTS ================= --}}
+
+    <section class="space-y-6 relative">
+
+        @if(isset($category) && $category)
+            <h2 class="text-xl font-bold text-[#1E3A8A] mb-4">
+                Produk Kategori: {{ $category->name }}
+            </h2>
+        @endif
+
+        {{-- HEADER --}}
+        <div class="flex items-center justify-between">
+            <h2 class="text-sm font-black uppercase tracking-widest text-slate-500">
+                Produk Tersedia
+            </h2>
+
+            <p class="text-[10px] text-slate-400 uppercase tracking-widest">
+                Klik untuk detail
+            </p>
+        </div>
+
+        {{-- LOADER --}}
+        <div id="grid-loader"
+            class="hidden absolute inset-0 bg-white/70 backdrop-blur flex items-center justify-center z-20 rounded-2xl">
+
+            <div class="w-10 h-10 border-4 border-[#FACC15] border-t-transparent rounded-full animate-spin"></div>
+
+        </div>
+
+        {{-- GRID --}}
+        <div id="products-list"
+            class="grid
+                    grid-cols-2
+                    sm:grid-cols-2
+                    md:grid-cols-3
+                    lg:grid-cols-4
+                    xl:grid-cols-5
+                    gap-4 sm:gap-5 lg:gap-6">
+
+            @include('pages.products.product_grid', ['products' => $products])
+
+        </div>
+
+    </section>
+
+    {{-- ================= LOAD MORE ================= --}}
+    <div class="flex justify-center">
+
+        <button id="btn-load-more"
+                onclick="loadMoreProducts()"
+                class="px-10 py-4 rounded-2xl border border-slate-200
+                       text-[10px] font-black uppercase tracking-widest
+                       hover:bg-[#1E3A8A] hover:text-white
+                       transition shadow-sm flex items-center gap-2">
+
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            Load More
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+function scrollCategory(direction) {
+    const el = document.getElementById('categorySlider');
+    el.scrollBy({ left: direction * 250, behavior: 'smooth' });
+}
 </script>
-@endpush
+
+<script>
+    let searchTimeout;
+
+    function handleSearch(event) {
+        clearTimeout(searchTimeout);
+
+        searchTimeout = setTimeout(() => {
+            applyFilters();
+        }, 400); // delay biar tidak spam request
+    }
+
+    function applyFilters(page = 1) {
+        const search = document.getElementById('search-input').value;
+
+        const url = new URL(window.location.href);
+        url.searchParams.set("search", search);
+        url.searchParams.set("page", page);
+
+        fetch(url.toString(), {
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        })
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById("products-list").innerHTML = html;
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        })
+        .catch(err => console.log(err));
+    }
+</script>
 @endsection

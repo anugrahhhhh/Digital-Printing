@@ -18,7 +18,9 @@ class TransactionDetail extends Model
         'design_option',
         'design_difficulty',
         'design_cost',
-        'design_file'
+        'design_file',
+        'need_installation',
+        'installation_price'
     ];
 
     public function transaction()

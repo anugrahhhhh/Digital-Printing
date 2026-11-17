@@ -14,6 +14,7 @@ class Transaction extends Model
         'order_code',
         'total_price',
         'status',
+        'notes', // TAMBAHKAN INI: Agar catatan bisa disimpan ke DB
         'snap_token'
     ];
 

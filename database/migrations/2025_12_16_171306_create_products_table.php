@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('image_primary')->nullable();
             $table->decimal('harga', 15, 2);
             $table->integer('stok')->default(0);
+            $table->boolean('installation_available')->default(false);
+            $table->decimal('installation_price', 12, 2)->default(0);
             $table->timestamps();
         });
 

@@ -17,3 +17,6 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Salinan duplikat proyek (punya .git & .env sendiri)
+/digital-printing/

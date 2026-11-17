@@ -5,11 +5,11 @@
     {{-- Header Section --}}
     <div class="flex justify-between items-center">
         <div>
-            <h1 class="text-4xl font-black text-gray-900 tracking-tight uppercase">Ikhtisar Bisnis</h1>
-            <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-2">Analitik performa CV Anugrah Murni Sejati</p>
+            <h1 class="text-4xl font-black text-gray-900 tracking-tight capitalize">Ikhtisar Bisnis</h1>
+            <p class="text-xs text-gray-400 font-bold capitalize tracking-widest mt-2">Analitik performa CV Anugrah Murni Sejati</p>
         </div>
         <div class="flex space-x-4">
-            <button class="bg-white border border-gray-100 text-gray-800 px-8 py-4 rounded-2xl text-[11px] font-black uppercase tracking-widest hover:shadow-xl transition-all">
+            <button class="bg-white border border-gray-100 text-gray-800 px-8 py-4 rounded-2xl text-[11px] font-black capitalize tracking-widest hover:shadow-xl transition-all">
                 Cetak Laporan
             </button>
         </div>
@@ -25,9 +25,9 @@
                     </svg>
                 </div>
             </div>
-            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Pendapatan</p>
+            <p class="text-[10px] font-black text-gray-400 capitalize tracking-widest mb-1">Total Pendapatan</p>
             <h3 class="text-2xl font-black text-gray-800 tracking-tighter">Rp{{ number_format($sales_report['total_revenue']) }}</h3>
-            <div class="mt-4 flex items-center text-[10px] font-bold text-green-600 uppercase">
+            <div class="mt-4 flex items-center text-[10px] font-bold text-green-600 capitalize">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                 </svg>
@@ -43,9 +43,9 @@
                     </svg>
                 </div>
             </div>
-            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Bulan Ini</p>
+            <p class="text-[10px] font-black text-gray-400 capitalize tracking-widest mb-1">Bulan Ini</p>
             <h3 class="text-2xl font-black text-gray-800 tracking-tighter">Rp{{ number_format($sales_report['monthly_sales']) }}</h3>
-            <p class="mt-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">{{ now()->format('F Y') }}</p>
+            <p class="mt-4 text-[10px] font-bold text-gray-400 capitalize tracking-widest">{{ now()->format('F Y') }}</p>
         </div>
 
         <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-gray-100 relative overflow-hidden group">
@@ -56,9 +56,9 @@
                     </svg>
                 </div>
             </div>
-            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Pesanan Sukses</p>
+            <p class="text-[10px] font-black text-gray-400 capitalize tracking-widest mb-1">Pesanan Sukses</p>
             <h3 class="text-2xl font-black text-gray-800 tracking-tighter">{{ $sales_report['total_paid'] }}</h3>
-            <p class="mt-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Transaksi Selesai</p>
+            <p class="mt-4 text-[10px] font-bold text-gray-400 capitalize tracking-widest">Transaksi Selesai</p>
         </div>
 
         <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-gray-100 relative overflow-hidden group">
@@ -69,9 +69,9 @@
                     </svg>
                 </div>
             </div>
-            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Menunggu Pembayaran</p>
+            <p class="text-[10px] font-black text-gray-400 capitalize tracking-widest mb-1">Menunggu Pembayaran</p>
             <h3 class="text-2xl font-black text-gray-800 tracking-tighter">{{ $sales_report['total_pending'] }}</h3>
-            <p class="mt-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Transaksi Pending</p>
+            <p class="mt-4 text-[10px] font-bold text-gray-400 capitalize tracking-widest">Transaksi Pending</p>
         </div>
     </div>
 
@@ -79,27 +79,27 @@
         {{-- 2. Hasil TOPSIS (Recent Activity) --}}
         <div class="space-y-6">
             <div class="flex justify-between items-center">
-                <h3 class="text-xs font-black text-gray-400 uppercase tracking-[0.2em]">Aktivitas Rekomendasi Pintar (TOPSIS)</h3>
+                <h3 class="text-xs font-black text-gray-400 capitalize tracking-[0.2em]">Aktivitas Rekomendasi Pintar (TOPSIS)</h3>
             </div>
             <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
                 <table class="w-full">
                     <thead>
                         <tr class="bg-gray-50/50 text-left">
-                            <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-50">Pelanggan</th>
-                            <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-50">Produk Rekomendasi</th>
-                            <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-50 text-right">Nilai</th>
+                            <th class="px-8 py-5 text-[10px] font-black text-gray-400 capitalize tracking-widest border-b border-gray-50">Pelanggan</th>
+                            <th class="px-8 py-5 text-[10px] font-black text-gray-400 capitalize tracking-widest border-b border-gray-50">Produk Rekomendasi</th>
+                            <th class="px-8 py-5 text-[10px] font-black text-gray-400 capitalize tracking-widest border-b border-gray-50 text-right">Nilai</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-50">
                         @foreach($topsis_results as $res)
                         <tr class="hover:bg-gray-50/50 transition-colors">
                             <td class="px-8 py-5">
-                                <p class="text-xs font-black text-gray-800 uppercase">{{ $res->user->name }}</p>
-                                <p class="text-[9px] text-gray-400 font-bold uppercase">{{ \Carbon\Carbon::parse($res->calculated_at)->diffForHumans() }}</p>
+                                <p class="text-xs font-black text-gray-800 capitalize">{{ $res->user->name }}</p>
+                                <p class="text-[9px] text-gray-400 font-bold capitalize">{{ \Carbon\Carbon::parse($res->calculated_at)->diffForHumans() }}</p>
                             </td>
                             <td class="px-8 py-5">
-                                <p class="text-xs font-black text-red-600 uppercase">{{ $res->specification->product->name }}</p>
-                                <p class="text-[9px] text-gray-400 font-bold uppercase truncate max-w-[150px]">{{ $res->specification->material }} • {{ $res->specification->size }}</p>
+                                <p class="text-xs font-black text-red-600 capitalize">{{ $res->specification->product->name }}</p>
+                                <p class="text-[9px] text-gray-400 font-bold capitalize truncate max-w-[150px]">{{ $res->specification->material }} • {{ $res->specification->size }}</p>
                             </td>
                             <td class="px-8 py-5 text-right">
                                 <span class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-[10px] font-black">
@@ -116,17 +116,17 @@
         {{-- 3. Statistik Produk (Top Sales) --}}
         <div class="space-y-6">
             <div class="flex justify-between items-center">
-                <h3 class="text-xs font-black text-gray-400 uppercase tracking-[0.2em]">Peringkat Produk Terlaris</h3>
+                <h3 class="text-xs font-black text-gray-400 capitalize tracking-[0.2em]">Peringkat Produk Terlaris</h3>
             </div>
             <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 space-y-8">
                 @foreach($product_stats as $index => $stat)
                 <div class="space-y-3">
                     <div class="flex justify-between items-end">
                         <div>
-                            <span class="text-[9px] font-black text-gray-300 uppercase tracking-[0.2em] block mb-1">Rank #{{ $index + 1 }}</span>
-                            <h4 class="text-xs font-black text-gray-800 uppercase tracking-wider">{{ $stat->name }}</h4>
+                            <span class="text-[9px] font-black text-gray-300 capitalize tracking-[0.2em] block mb-1">Rank #{{ $index + 1 }}</span>
+                            <h4 class="text-xs font-black text-gray-800 capitalize tracking-wider">{{ $stat->name }}</h4>
                         </div>
-                        <span class="text-xs font-black text-red-600 uppercase tracking-tighter">{{ number_format($stat->total_sold) }} PCS terjual</span>
+                        <span class="text-xs font-black text-red-600 capitalize tracking-tighter">{{ number_format($stat->total_sold) }} PCS terjual</span>
                     </div>
                     <div class="w-full bg-gray-50 h-3 rounded-full overflow-hidden">
                         @php
@@ -140,7 +140,7 @@
 
                 @if($product_stats->isEmpty())
                     <div class="py-20 text-center">
-                        <p class="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em]">Belum Ada Data Penjualan</p>
+                        <p class="text-[10px] font-black text-gray-300 capitalize tracking-[0.3em]">Belum Ada Data Penjualan</p>
                     </div>
                 @endif
             </div>
@@ -152,8 +152,8 @@
                         💡
                     </div>
                     <div>
-                        <h4 class="text-xs font-black uppercase tracking-widest">Business Insight</h4>
-                        <p class="text-[10px] font-medium text-blue-100 mt-1 uppercase tracking-wider leading-relaxed">
+                        <h4 class="text-xs font-black capitalize tracking-widest">Business Insight</h4>
+                        <p class="text-[10px] font-medium text-blue-100 mt-1 capitalize tracking-wider leading-relaxed">
                             Produk <strong>{{ $product_stats->first()->name ?? '...' }}</strong> merupakan kontributor pendapatan terbesar bulan ini. Pertimbangkan untuk menambah stok bahan baku terkait.
                         </p>
                     </div>

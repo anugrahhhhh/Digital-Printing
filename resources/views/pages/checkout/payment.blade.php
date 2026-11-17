@@ -10,17 +10,17 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                     </svg>
                 </div>
-                <h2 class="text-3xl font-black text-gray-900 uppercase tracking-tighter">Selesaikan Pembayaran</h2>
+                <h2 class="text-3xl font-black text-gray-900 capitalize tracking-tighter">Selesaikan Pembayaran</h2>
                 <p class="text-gray-500 mt-2 font-medium">Pesanan Anda telah berhasil dibuat. Silakan selesaikan pembayaran untuk memproses pesanan.</p>
             </div>
 
             <div class="bg-gray-50 rounded-2xl p-6 mb-8 border border-gray-100 inline-block mx-auto">
-                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-1">Kode Pesanan</p>
+                <p class="text-[10px] font-bold text-gray-400 capitalize tracking-[0.2em] mb-1">Kode Pesanan</p>
                 <p class="text-xl font-black text-blue-600">{{ $transaction->order_code }}</p>
             </div>
 
             <div class="mb-12">
-                <p class="text-sm text-gray-400 mb-1 font-bold uppercase tracking-widest">Total Tagihan</p>
+                <p class="text-sm text-gray-400 mb-1 font-bold capitalize tracking-widest">Total Tagihan</p>
                 <p class="text-5xl font-black text-gray-900 tracking-tighter">Rp {{ number_format($transaction->total_price, 0, ',', '.') }}</p>
             </div>
 

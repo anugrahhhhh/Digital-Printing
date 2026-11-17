@@ -10,6 +10,9 @@ class Category extends Model
 {
     use HasFactory;
 
+    // Database standar digital-printing (Laravel convention)
+    protected $table = 'categories';
+
     protected $fillable = [
         'parent_id',
         'name',
@@ -42,14 +45,26 @@ class Category extends Model
     }
 
     /**
-     * Get the category image URL.
+     * Accessor untuk image_url
+     * Menangani deteksi otomatis URL Cloudinary vs File Lokal
      */
     public function getImageUrlAttribute()
     {
-        if ($this->image && Storage::disk('public')->exists($this->image)) {
+        if (!$this->image) {
+            return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&color=7F9CF5&background=EBF4FF';
+        }
+
+        // 1. Jika data diawali 'http', berarti ini URL Cloudinary dari Admin Node.js
+        if (str_starts_with($this->image, 'http')) {
+            return $this->image;
+        }
+
+        // 2. Jika bukan URL, cek apakah file ada di storage lokal (Legacy data)
+        if (Storage::disk('public')->exists($this->image)) {
             return Storage::url($this->image);
         }
 
+        // 3. Fallback jika ada data di DB tapi file fisiknya tidak ditemukan
         return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&color=7F9CF5&background=EBF4FF';
     }
 
